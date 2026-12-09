@@ -19,8 +19,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet"></noscript>
 
+  <!-- Force top-of-page scroll on initial load -->
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash === '#cotizador') {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  </script>
+
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=3.7">
+  <link rel="stylesheet" href="styles.css?v=3.8">
 </head>
 <body>
 
@@ -415,6 +426,34 @@
             <span style="font-size: 0.74rem; color: #25D366;">Operado por Audio Expert</span>
           </div>
         </div>
+
+        <!-- Reel 5 -->
+        <div class="video-card" onclick="playVideoCard(this)" data-spotlight>
+          <img class="video-poster-img" src="assets/poster_video5.jpg" alt="Karaoke & Pantalla 32 pulgadas" loading="lazy">
+          <video class="video-player" data-src="assets/video_reel5.mp4" playsinline webkit-playsinline loop controls></video>
+          <div class="video-play-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Ver Reel</span>
+          </div>
+          <div class="video-overlay-info">
+            <span style="font-weight: 700; font-size: 0.9rem; color: #fff;">Karaoke & Pantalla 32"</span>
+            <span style="font-size: 0.74rem; color: var(--bose-cyan);">Luces RGB + Audio Bose</span>
+          </div>
+        </div>
+
+        <!-- Reel 6 -->
+        <div class="video-card" onclick="playVideoCard(this)" data-spotlight>
+          <img class="video-poster-img" src="assets/poster_video6.jpg" alt="Ambiente Nocturno" loading="lazy">
+          <video class="video-player" data-src="assets/video_reel6.mp4" playsinline webkit-playsinline loop controls></video>
+          <div class="video-play-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Ver Reel</span>
+          </div>
+          <div class="video-overlay-info">
+            <span style="font-weight: 700; font-size: 0.9rem; color: #fff;">Ambiente Nocturno</span>
+            <span style="font-size: 0.74rem; color: var(--bose-gold);">Show de luces y sonido</span>
+          </div>
+        </div>
       </div>
 
       <!-- Instagram Highlight Card -->
@@ -525,6 +564,23 @@
 
   <!-- Stage Scroll Observer, Video On-Demand & Calculator Logic -->
   <script>
+    /* ==========================================================================
+       0. ALWAYS START AT TOP OF PAGE ON LOAD
+       ========================================================================== */
+    function enforceTopOnInitialLoad() {
+      if (window.location.hash === '#cotizador') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      if (!window.location.hash) {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        });
+      }
+    }
+    document.addEventListener('DOMContentLoaded', enforceTopOnInitialLoad);
+    window.addEventListener('load', enforceTopOnInitialLoad);
+    window.addEventListener('pageshow', enforceTopOnInitialLoad);
+
     /* ==========================================================================
        1. NEOSYS STAGE SCROLL OBSERVER
        ========================================================================== */
