@@ -92,3 +92,15 @@ node_modules/
 # Archivos de caché
 .DS_Store
 *.tmp
+# Sensitive / personal / internal docs (never serve on GitHub Pages)
+Plantilla-Carta_referencia_BL.docx
+PB2.0/Alberto Yepiz ELT.docx
+PB2.0/Alberto_Yepiz_CV_BL.pdf
+PB2.0/Plantilla_CV_BL.docx
+PB2.0/Plantilla_CV_BL.pdf
+PB2.0/Plantilla_CV_BL_original.docx
+Registro RichmondLP v7.pdf
+help/backup_escuelas_archivadas.json
+propuesta_jovenesstem.pdf
+propuesta_jovenesstem_hermosillo.pdf
+propuesta_piloto_jovenesstem_secundaria.docx

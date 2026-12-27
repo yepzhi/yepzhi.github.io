@@ -41,7 +41,9 @@
         pointerEvents: 'none',
         zIndex: '0',
       });
-      this.container.style.position = 'relative';
+      if (getComputedStyle(this.container).position === 'static') {
+        this.container.style.position = 'relative';
+      }
       this.container.insertBefore(c, this.container.firstChild);
 
       this._resize();

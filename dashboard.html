@@ -735,7 +735,10 @@
 
             } catch (error) {
                 console.error("Error:", error);
-                resultDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                const errDiv = document.createElement('div');
+                errDiv.className = 'error';
+                errDiv.textContent = 'Error: ' + (error?.message || 'desconocido');
+                resultDiv.replaceChildren(errDiv);
             } finally {
                 btn.disabled = false;
                 btn.textContent = '💾 Guardar Logo';
@@ -826,27 +829,39 @@
                 
                 const genericLink = "hotfact.html"; 
                 
-                resultDiv.innerHTML = `
-                    <div class="folio-box">
-                        <p style="color: white;">Folio generado. El cliente debe ingresar a <strong>${genericLink}</strong> y usar:</p>
-                        <div class="folio-code" id="folioCodeDisplay" onclick="copyToClipboard('${folioCode}', 'folioCodeDisplay')">${folioCode}</div>
-                        <button class="btn-copy" onclick="copyToClipboard('${folioCode}', 'folioCodeDisplay')">📋 Copiar Código</button>
-                    </div>
-                `;
+                const box = document.createElement('div');
+                box.className = 'folio-box';
+                const p = document.createElement('p');
+                p.style.color = 'white';
+                p.innerHTML = `Folio generado. El cliente debe ingresar a <strong>${genericLink}</strong> y usar:`;
+                const codeEl = document.createElement('div');
+                codeEl.className = 'folio-code';
+                codeEl.id = 'folioCodeDisplay';
+                codeEl.textContent = folioCode;
+                codeEl.addEventListener('click', () => copyToClipboard(folioCode, 'folioCodeDisplay'));
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'btn-copy';
+                copyBtn.textContent = '📋 Copiar Código';
+                copyBtn.addEventListener('click', () => copyToClipboard(folioCode, 'folioCodeDisplay'));
+                box.append(p, codeEl, copyBtn);
+                resultDiv.replaceChildren(box);
 
                 amountInput.value = '';
                 descriptionInput.value = '';
                 
             } catch (error) {
                 console.error("Error:", error);
-                resultDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                const errDiv = document.createElement('div');
+                errDiv.className = 'error';
+                errDiv.textContent = 'Error: ' + (error?.message || 'desconocido');
+                resultDiv.replaceChildren(errDiv);
             }
         }
         
         // MODAL FACTURACIÓN INMEDIATA
         function openDirectInvoiceModal() {
             document.getElementById('directInvoiceModal').classList.add('active');
-            document.getElementById('directInvoiceMessage').innerHTML = '';
+            document.getElementById('directInvoiceMessage').replaceChildren();
         }
 
         function closeDirectInvoiceModal() {
@@ -929,7 +944,10 @@
 
             } catch (error) {
                 console.error('Error:', error);
-                messageDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+                const errDiv = document.createElement('div');
+                errDiv.className = 'error';
+                errDiv.textContent = '❌ Error: ' + (error?.message || 'desconocido');
+                messageDiv.replaceChildren(errDiv);
             } finally {
                 btn.disabled = false;
                 btn.textContent = '💾 Guardar Perfil';
@@ -949,7 +967,12 @@
             const missingFieldsList = document.getElementById('missingFields');
 
             if (missingFields.length > 0) {
-                missingFieldsList.innerHTML = missingFields.map(field => `<li>${field}</li>`).join('');
+                const items = missingFields.map(field => {
+                    const li = document.createElement('li');
+                    li.textContent = field;
+                    return li;
+                });
+                missingFieldsList.replaceChildren(...items);
                 alertDiv.style.display = 'block';
             } else {
                 alertDiv.style.display = 'none';
@@ -1114,7 +1137,10 @@
 
             } catch (error) {
                 console.error('Error al timbrar:', error);
-                messageDiv.innerHTML = `<div class="error">❌ Error al timbrar: ${error.message}</div>`;
+                const errDiv = document.createElement('div');
+                errDiv.className = 'error';
+                errDiv.textContent = '❌ Error al timbrar: ' + (error?.message || 'desconocido');
+                messageDiv.replaceChildren(errDiv);
             } finally {
                 btn.disabled = false;
                 btn.textContent = '⚡ Timbrar Factura Ahora';

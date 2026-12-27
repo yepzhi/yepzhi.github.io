@@ -469,17 +469,30 @@ function addMessage(text, type) {
 }
 
 // Renderizar mensajes
+function escapeChatHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function renderMessages() {
-    chatbotMessages.innerHTML = '';
+    chatbotMessages.replaceChildren();
     messages.forEach(msg => {
         const messageDiv = document.createElement('div');
-        messageDiv.className = `chatbot-message ${msg.type}`;
-        messageDiv.innerHTML = `
-            <div class="chatbot-message-content">
-                <p class="chatbot-message-text">${msg.text}</p>
-                <p class="chatbot-message-time">${msg.time}</p>
-            </div>
-        `;
+        messageDiv.className = `chatbot-message ${msg.type === 'user' ? 'user' : 'bot'}`;
+        const content = document.createElement('div');
+        content.className = 'chatbot-message-content';
+        const pText = document.createElement('p');
+        pText.className = 'chatbot-message-text';
+        if (msg.type === 'user') {
+            pText.textContent = msg.text;
+        } else {
+            pText.innerHTML = msg.text;
+        }
+        const pTime = document.createElement('p');
+        pTime.className = 'chatbot-message-time';
+        pTime.textContent = msg.time;
+        content.appendChild(pText);
+        content.appendChild(pTime);
+        messageDiv.appendChild(content);
         chatbotMessages.appendChild(messageDiv);
     });
     chatbotMessages.scrollTop = chatbotMessages.scrollHeight;

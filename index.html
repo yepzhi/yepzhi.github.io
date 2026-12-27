@@ -11,12 +11,10 @@
         content="JóvenesSTEM, educación STEM México, Alberto Yépiz, yepzhi, STEM, Developer, Radio, Portfolio, Web Development, Mexico, EdTech, STEM innovación, certificación STEM, ciencia tecnología jóvenes">
     <meta name="author" content="Alberto Yépiz">
     <meta name="robots" content="index, follow">
-    <meta http-equiv="Cache-Control" content="max-age=86400">
 
     <!-- Performance Optimizations -->
-    <link rel="preconnect" href="https://jovenesstem.com">
-    <link rel="preconnect" href="https://stemos.org">
-    <link rel="preconnect" href="https://yepzhi.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="canonical" href="https://yepzhi.com/">
 
     <!-- Open Graph / Facebook -->
@@ -115,33 +113,7 @@
             z-index: 1;
         }
 
-        /* MODERN BLACK REVEAL */
-        .loader-screen {
-            position: fixed;
-            inset: 0;
-            background-color: #000;
-            z-index: 9999;
-            animation: reveal-fade 1.5s ease-in-out forwards;
-            pointer-events: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        @keyframes reveal-fade {
-            0% {
-                opacity: 1;
-            }
-
-            40% {
-                opacity: 1;
-            }
-
-            /* Hold black */
-            100% {
-                opacity: 0;
-            }
-        }
+        /* Instant LCP: splash loader removed */
 
         .loader-content {
             text-align: center;
@@ -2451,8 +2423,6 @@
     <!-- Dynamic Aurora interactive background -->
     <div id="aurora-bg" data-aurora style="position:fixed;inset:0;pointer-events:none;z-index:-1;"></div>
 
-    <div class="loader-screen"></div>
-
     <div class="container">
         <!-- SECCIÓN DE PERFIL -->
         <div class="glass-container profile-section" data-spotlight data-spotlight-size="400">
@@ -2480,8 +2450,11 @@
 
 
             <!-- TOGGLE REMOVED - MOVED TO GLOBAL -->
-            <img src="author.JPEG?v=2026_12b" alt="Alberto Yépiz, fundador de JóvenesSTEM y EdTech innovator" class="profile-pic"
-                width="140" height="140" fetchpriority="high" decoding="async">
+            <picture>
+                <source srcset="author.webp?v=2026_12c" type="image/webp">
+                <img src="author.JPEG?v=2026_12b" alt="Alberto Yépiz, fundador de JóvenesSTEM y EdTech innovator" class="profile-pic"
+                    width="140" height="140" fetchpriority="high" decoding="sync">
+            </picture>
             <h1 class="profile-name">Alberto Yépiz</h1>
             <div class="profile-bio" data-i18n="profile.bio">
                 <strong>Líder en Alianzas Estratégicas y Distribución | Profesional en Tecnología Educativa y Plataformas Educativas, ⚡Experiencia con Servidores de IA.</strong> +15 años de experiencia en <strong>Apple</strong>, <strong>PepsiCo</strong>, <strong>AVIS</strong> y <strong>Santillana/Richmond</strong>, construyendo relaciones de largo plazo.<br><br>
@@ -2489,7 +2462,7 @@
                 💼 MBA con formación financiera, Desarrollo CX/UX de ciclo completo y Analítica de Datos.<br>
                 📊 Certificado en Data Science y Agile Systems for Product Management — University of Maryland ✨ + Inglés de nivel profesional 🇺🇸 certificado por ETS.<br>
                 🎤 Experto en Tecnología y Conferencista STEM.<br><br>
-                💻 Fundador de <a href="https://yepzhi.com/jsweb/" target="_blank"><strong>JóvenesSTEM 🌎</strong></a>, iniciativa social sin fines de lucro que acerca la ciencia y la tecnología a las nuevas generaciones, desplegada en infraestructura y servidores locales de IA.
+                💻 Fundador de <a href="https://yepzhi.com/jsweb/" target="_blank" rel="noopener noreferrer"><strong>JóvenesSTEM 🌎</strong></a>, iniciativa social sin fines de lucro que acerca la ciencia y la tecnología a las nuevas generaciones, desplegada en infraestructura y servidores locales de IA.
             </div>
 
             <div class="social-icons">
@@ -2645,19 +2618,19 @@
             <div class="speaker-gallery">
                 <div class="gallery-wrapper">
                     <div class="gallery-item">
-                        <img src="conferencia1.jpg" alt="Conferencia Yepzhi 1" loading="lazy">
+                        <picture><source srcset="conferencia1.webp" type="image/webp"><img src="conferencia1.jpg" alt="Conferencia Yepzhi 1" width="1024" height="682" loading="lazy"></picture>
                     </div>
                     <div class="gallery-item">
-                        <img src="conferencia2.jpg" alt="Conferencia Yepzhi 2" loading="lazy">
+                        <picture><source srcset="conferencia2.webp" type="image/webp"><img src="conferencia2.jpg" alt="Conferencia Yepzhi 2" width="1024" height="768" loading="lazy"></picture>
                     </div>
                     <div class="gallery-item">
-                        <img src="conferencia3.jpg" alt="Conferencia Yepzhi 3" loading="lazy">
+                        <picture><source srcset="conferencia3.webp" type="image/webp"><img src="conferencia3.jpg" alt="Conferencia Yepzhi 3" width="1024" height="768" loading="lazy"></picture>
                     </div>
                     <div class="gallery-item">
-                        <img src="conferencia4.jpg" alt="Conferencia Yepzhi 4" loading="lazy">
+                        <picture><source srcset="conferencia4.webp" type="image/webp"><img src="conferencia4.jpg" alt="Conferencia Yepzhi 4" width="1024" height="768" loading="lazy"></picture>
                     </div>
                     <div class="gallery-item">
-                        <img src="conferencia5.jpg" alt="Conferencia Yepzhi 5" loading="lazy">
+                        <picture><source srcset="conferencia5.webp" type="image/webp"><img src="conferencia5.jpg" alt="Conferencia Yepzhi 5" width="1024" height="768" loading="lazy"></picture>
                     </div>
                 </div>
                 <button class="gallery-nav-btn" aria-label="Siguiente foto">
@@ -2766,7 +2739,7 @@
         <!-- FOOTER -->
         <div class="footer">
             <div data-i18n="footer.developed">Developed by <a href="https://github.com/yepzhi"
-                    target="_blank">@yepzhi</a></div>
+                    target="_blank" rel="noopener noreferrer">@yepzhi</a></div>
 
             <div class="footer-copyright" data-i18n="footer.rights">
                 © 2026 Alberto Yépiz • All Rights Reserved • v4.2.5
@@ -2854,11 +2827,19 @@
                 }
             }
 
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reducedMotion) return;
+
             function render() {
+                if (document.hidden) {
+                    animId = null;
+                    return;
+                }
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 const time = Date.now() * 0.001;
 
-                particles.forEach(p => {
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
                     p.x += p.speedX;
                     p.y += p.speedY;
 
@@ -2874,33 +2855,35 @@
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
                     ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-                    ctx.shadowBlur = 8 + pulse * 10;
-                    ctx.shadowColor = '#3b82f6';
                     ctx.fill();
-                });
+                }
 
                 // Draw connection lines between nearby particles
-                ctx.shadowBlur = 0;
-                particles.forEach((p, i) => {
+                ctx.strokeStyle = 'rgba(59, 130, 246, 0.06)';
+                ctx.lineWidth = 0.5;
+                ctx.beginPath();
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
                     for (let j = i + 1; j < particles.length; j++) {
                         const p2 = particles[j];
                         const dx = p.x - p2.x;
                         const dy = p.y - p2.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < 120) {
-                            ctx.beginPath();
+                        if (dx * dx + dy * dy < 14400) {
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(59, 130, 246, ${0.08 * (1 - dist / 120)})`;
-                            ctx.lineWidth = 0.5;
-                            ctx.stroke();
                         }
                     }
-                });
+                }
+                ctx.stroke();
 
                 animId = requestAnimationFrame(render);
             }
 
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && !animId) {
+                    animId = requestAnimationFrame(render);
+                }
+            });
             window.addEventListener('resize', resize);
             resize();
             render();

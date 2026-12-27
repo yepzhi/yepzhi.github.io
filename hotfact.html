@@ -442,7 +442,7 @@
             const element = document.getElementById(elementId);
             element.classList.remove('hidden', 'message-error', 'message-success', 'message-info');
             element.classList.add(`message-${type}`);
-            element.innerHTML = message;
+            element.textContent = message;
         }
 
         function hideAllSteps() {

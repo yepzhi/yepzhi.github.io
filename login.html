@@ -311,7 +311,7 @@
         function showMessage(element, message, type) {
             element.classList.remove('hidden', 'error', 'success');
             element.classList.add(type);
-            element.innerHTML = message;
+            element.textContent = message;
             
             setTimeout(() => {
                 element.classList.add('hidden');

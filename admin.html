@@ -530,7 +530,9 @@
             const confirmBtn = document.getElementById('modalConfirmBtn');
             
             modalTitle.textContent = title;
-            modalBody.innerHTML = `<p>${message}</p>`;
+            const p = document.createElement('p');
+            p.textContent = message;
+            modalBody.replaceChildren(p);
 
             if (isConfirm) {
                 confirmBtn.style.display = 'inline-flex';
@@ -635,7 +637,12 @@
                 );
             } catch (error) {
                 console.error('❌ Error:', error);
-                userTableBody.innerHTML = '<tr><td colspan="5">⚠️ Error: ' + error.message + '</td></tr>';
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 5;
+                td.textContent = '⚠️ Error: ' + (error?.message || 'desconocido');
+                tr.appendChild(td);
+                userTableBody.replaceChildren(tr);
             }
         }
 
@@ -773,8 +780,11 @@
                 
                 const userQuery = `Redacta un email de bienvenida para: ${recipientName}`;
                 
-                const apiKey = "AIzaSyDUK8RzjKH8kqT7jEJ8XxBfZQzJxL8Qr2U"; // Esta es una API key de ejemplo
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+                const apiKey = ""; // Security: configure Gemini via authenticated backend Worker proxy, never in client HTML
+                if (!apiKey) {
+                    throw new Error('Generación de correo con IA deshabilitada hasta conectar proxy autenticado.');
+                }
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent`;
 
                 const payload = {
                     contents: [{ parts: [{ text: userQuery }] }],
@@ -783,7 +793,7 @@
 
                 const response = await fetchWithRetry(apiUrl, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
                     body: JSON.stringify(payload)
                 });
 
