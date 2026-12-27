@@ -113,7 +113,7 @@ const translations = {
             tools_big: "🛠️ Get to know more of my tools"
         },
         profile: {
-            bio: "<strong>Strategic Partnerships &amp; Channel Leader | EdTech—Digital Platforms, ⚡GenAI Server Implementation.</strong> with +15 years of experience at <strong>Apple</strong>, <strong>PepsiCo</strong>, <strong>AVIS</strong> and <strong>Santillana/Richmond</strong>, building distributor channel networks and developer ecosystems.<br><br>💼 MBA with financial background, Full-Cycle CX/UX and Data Analytics. 📊 Certified in Data Science &amp; Agile Systems for Product Management — University of Maryland ✨ + Professional-level English 🇺🇸 certified by ETS.<br><br>💻 Founder <a href=\"https://stemos.org/dev\" target=\"_blank\"><strong>stemOS</strong></a> (Next-Gen STEM and technical skills LXP with AI, deployed on local GenAI server infrastructure) and the social initiative <a href=\"https://yepzhi.com/jsweb/\" target=\"_blank\"><strong>JovenesSTEM 🌎</strong></a> to connect science and technology with our new generations."
+            bio: "Strategic Partnerships &amp; Distribution Leader | Professional in EdTech &amp; Digital Platforms, ⚡GenAI Server Experience. 15+ years of experience across Apple, PepsiCo, AVIS and Santillana/Richmond, building long-lasting relationships.<br><br>Expert in long-cycle, consultative sales to public and private educational institutions: schools and universities. I navigate multi-stakeholder buying committees from first conversation to successful adoption.<br>💼 MBA with financial background, Full-Cycle CX/UX Development and Data Analytics.<br>📊 Certified in Data Science &amp; Agile Systems for Product Management — University of Maryland ✨ + Professional-level English 🇺🇸 certified by ETS.<br>🎤 Technology Expert &amp; STEM Speaker.<br><br>💻 Founder of <a href=\"https://yepzhi.com/jsweb/\" target=\"_blank\">JovenesSTEM 🌎</a>, a non-profit social initiative connecting science and technology with the next generation, deployed on local GenAI server infrastructure."
         },
         links: {
             header: "Resources, Media & Direct Contact",
@@ -220,7 +220,7 @@ const translations = {
             tools_big: "🛠️ 了解我的其他开发项目"
         },
         profile: {
-            bio: "<strong>战略合作伙伴与渠道负责人 | EdTech——数字平台，⚡ GenAI 服务器实施。</strong>在 <strong>Apple</strong>、<strong>PepsiCo</strong>、<strong>AVIS</strong> 和 <strong>Santillana/Richmond</strong> 拥有 15 年以上经验，致力于构建分销商渠道网络和开发者生态系统。<br><br>💼 MBA，具备金融背景，全周期 CX/UX 和数据分析。📊 获得马里兰大学数据科学与敏捷系统产品管理认证 ✨ + ETS 专业级英语认证 🇺🇸。<br><br>💻 <a href=\"https://yepzhi.com/lovelace/\" target=\"_blank\"><strong>Lovelace Feynman Technologies SAPI SA de CV</strong></a> 创始人，推动 <a href=\"https://stemos.org/dev\" target=\"_blank\"><strong>stemOS</strong></a> (部署于本地 GenAI 服务器基础设施、带 AI 辅助的 Next-Gen LXP) 和公益倡议项目 <a href=\"https://yepzhi.com/jsweb/\" target=\"_blank\"><strong>JóvenesSTEM 🌎</strong></a>，连接科学技术与我们的新一代。"
+            bio: "战略合作与分销负责人 | 教育科技与数字平台专业人士，⚡GenAI 服务器实践经验。 15 年以上在 Apple、PepsiCo、AVIS 和 Santillana/Richmond 的工作经验，善于建立长期稳固的合作关系。<br>长周期咨询式销售专家，服务公立和私立教育机构：学校与大学。我擅长在多方利益相关者组成的采购委员会中沟通协调，从初次接触一直推进到成功落地。<br>💼 MBA，具备金融背景，拥有全周期 CX/UX 开发与数据分析经验。<br>📊 马里兰大学数据科学与产品管理敏捷系统认证 ✨ + 经 ETS 认证的专业级英语 🇺🇸<br>🎤 技术专家与 STEM 演讲者。<br>💻 <a href=\"https://yepzhi.com/jsweb/\" target=\"_blank\">JovenesSTEM 🌎</a> 创始人，这是一项非营利社会公益倡议，致力于连接科学技术与新一代，部署于本地 GenAI 服务器基础设施。"
         },
         links: {
             header: "资源、内容与直接联系",
